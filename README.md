@@ -2,7 +2,7 @@
 
 本文档介绍在 **Windows + AMD Radeon RX 9060 XT（16 GB 显存）** 环境下部署 **ComfyUI + MOSS-Image + DualHead-Dragon（Qwen3.5 GGUF）** 文生图工作流的完整配置、模型选型、节点参数与避坑指南。
 
-文中目录均使用占位符（如 `<ComfyUI_DIR>`、`<MODELS_DIR>`、`<OUTPUT_DIR>`），可直接按个人安装位置映射；本仓库附带可直接导入的脱敏工作流模板 [`workflows/MOSS_Image_DualHead_Dragon.json`](./workflows/MOSS_Image_DualHead_Dragon.json)。
+文中目录均使用占位符（如 `<ComfyUI_DIR>`、`<MODELS_DIR>`、`<OUTPUT_DIR>`），可直接按个人安装位置映射；本仓库附带可直接导入的脱敏工作流模板 [`workflows/MOSS_Image_DualHead_Dragon.json`](./workflows/MOSS_Image_DualHead_Dragon.json) 以及 **14 张实测样张与完整提示词** [`SAMPLES.md`](./SAMPLES.md)。
 
 ---
 
@@ -167,6 +167,7 @@ flowchart LR
 * **首张（含模型冷加载与编码器初始化）**：约 **`49.4 秒`**
 * **热显存稳态（连续出图）**：每张约 **`28.6 至 29.4 秒`**（均值约 `29.1 秒/张`）
 * **批量出图（9 张不同提示词）**：总耗时约 **`5 分钟`**（单次热会话，编码器与底模全程常驻零重复读盘）
+* **实测图集与提示词**：查看 [`SAMPLES.md`](./SAMPLES.md)（含 14 张 1280×720 原始样张、完整中英文提示词与可复现 PNG 元数据）
 
 ---
 
